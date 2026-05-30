@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập So sánh hai số a và b</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>So sánh số a và b</h2>
+
+    <div class="form-group">
+        <label for="numA">Nhập số a:</label>
+        <input type="number" id="numA" placeholder="Ví dụ: 5">
+    </div>
+
+    <div class="form-group">
+        <label for="numB">Nhập số b:</label>
+        <input type="number" id="numB" placeholder="Ví dụ: 10">
+    </div>
+
+    <button onclick="kiemTraSoSanh()">Kiểm tra</button>
+
+    <div class="result" id="ketQuaBox" style="display: none;">
+        <h3>Kết quả:</h3>
+        <p id="bangNhau"></p>
+        <p id="lonHon"></p>
+        <p id="khacNhau"></p>
+    </div>
+</div>
+
+<script>
+    function kiemTraSoSanh() {
+        // 1. Lấy giá trị từ các ô nhập liệu và chuyển thành số thực (float)
+        let a = parseFloat(document.getElementById('numA').value);
+        let b = parseFloat(document.getElementById('numB').value);
+
+        // Kiểm tra xem người dùng đã nhập đủ số chưa
+        if (isNaN(a) || !isNaN(b) === false && isNaN(b)) {
+            alert("Vui lòng nhập đầy đủ cả hai số a và b!");
+            return;
+        }
+
+        // 2. Thực hiện các phép kiểm tra logic
+
+        // Kiểm tra xem a có bằng b hay không
+        if (a === b) {
+            document.getElementById('bangNhau').innerHTML = `+ Số <b>a (${a})</b> bằng số <b>b (${b})</b>.`;
+        } else {
+            document.getElementById('bangNhau').innerHTML = `+ Số <b>a (${a})</b> KHÔNG bằng số <b>b (${b})</b>.`;
+        }
+
+        // Kiểm tra xem a có lớn hơn b hay không
+        if (a > b) {
+            document.getElementById('lonHon').innerHTML = `+ Số <b>a (${a})</b> lớn hơn số <b>b (${b})</b>.`;
+        } else {
+            document.getElementById('lonHon').innerHTML = `+ Số <b>a (${a})</b> KHÔNG lớn hơn số <b>b (${b})</b>.`;
+        }
+
+        // Kiểm tra xem a có khác b hay không
+        if (a !== b) {
+            document.getElementById('khacNhau').innerHTML = `+ Số <b>a (${a})</b> khác số <b>b (${b})</b>.`;
+        } else {
+            document.getElementById('khacNhau').innerHTML = `+ Số <b>a (${a})</b> KHÔNG khác số <b>b (${b})</b> (vì chúng bằng nhau).`;
+        }
+
+        // Hiển thị khung kết quả
+        document.getElementById('ketQuaBox').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

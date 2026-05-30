@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 5: Tính Chu vi và Diện tích Hình Chữ Nhật</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #28a745;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e2f0d9;
+            border-radius: 4px;
+            border-left: 5px solid #28a745;
+        }
+        p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Tính chu vi hình chữ nhật</h2>
+
+    <div class="form-group">
+        <label for="chieuDai">Nhập chiều dài:</label>
+        <input type="number" id="chieuDai" placeholder="Ví dụ: 15" min="0" step="any">
+    </div>
+
+    <div class="form-group">
+        <label for="chieuRong">Nhập chiều rộng:</label>
+        <input type="number" id="chieuRong" placeholder="Ví dụ: 8" min="0" step="any">
+    </div>
+
+    <button onclick="tinhToan()">Tính Chu vi & Diện tích</button>
+
+    <div class="result" id="ketQuaBox" style="display: none;">
+        <h3>Kết quả:</h3>
+        <p id="txtChuVi"></p>
+        <p id="txtDienTich"></p>
+    </div>
+</div>
+
+<script>
+    function tinhToan() {
+        // 1. Lấy giá trị chiều dài và chiều rộng từ input
+        let dai = parseFloat(document.getElementById('chieuDai').value);
+        let rong = parseFloat(document.getElementById('chieuRong').value);
+
+        // 2. Kiểm tra dữ liệu đầu vào
+        if (isNaN(dai) || isNaN(rong)) {
+            alert("Vui lòng nhập đầy đủ cả chiều dài và chiều rộng!");
+            return;
+        }
+
+        if (dai <= 0 || rong <= 0) {
+            alert("Kích thước hình chữ nhật phải lớn hơn 0!");
+            return;
+        }
+
+        if (dai < rong) {
+            alert("Lưu ý: Chiều dài nên lớn hơn hoặc bằng chiều rộng nhé!");
+            // Đoạn này cảnh báo nhẹ thôi, chương trình vẫn sẽ tính tiếp bên dưới
+        }
+
+        // 3. Áp dụng công thức toán học
+        let chuVi = (dai + rong) * 2;
+        let dienTich = dai * rong;
+
+        // 4. Hiển thị kết quả ra màn hình HTML
+        document.getElementById('txtChuVi').innerHTML = `+ Chu vi hình chữ nhật: <b>${chuVi}</b>`;
+        document.getElementById('txtDienTich').innerHTML = `+ Diện tích hình chữ nhật: <b>${dienTich}</b>`;
+
+        // Mở khung kết quả
+        document.getElementById('ketQuaBox').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
